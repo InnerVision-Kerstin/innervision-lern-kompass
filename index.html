@@ -969,25 +969,29 @@ const DETERMINATION = {
 /* ===== Supersinn (HC-Ton 1–6) =====
    Katrins „Mein Supersinn“: der Sinn, über den das Kind wahrnimmt.
    Hier steckt der konkreteste Lerntipp im ganzen Rechner. */
+/* Namen und Lerntipps 1:1 aus Katrins Kids Energy Book, Kapitel „Meine förderliche
+   Ernährung" (Seiten L/R _1 bis _6), in Kerstins „Dein Kind"-Sprache übertragen.
+   Ton 1 Geruchssinn · 2 Geschmackssinn · 3 Sehsinn (fokussiert) ·
+   4 Sehsinn (umfänglich) · 5 Tastsinn (innerlich) · 6 Tastsinn (äußerlich). */
 const SUPERSINN = {
-  1:{name:"riechen",
-     text:"Die Nase deines Kindes weiß, was gut für es ist — bevor der Kopf es weiß. Was schlecht riecht, geht nicht hinein.",
-     lernen:"Der Raum muss gut riechen. Ein Diffuser mit einem ätherischen Öl am Lernplatz wirkt bei diesem Kind mehr als jede Ermahnung. Und ein muffiges Klassenzimmer ist für es ein echtes Hindernis."},
-  2:{name:"schmecken",
-     text:"Dein Kind schmeckt heraus, was zu ihm gehört. Es hat einen feinen Sinn dafür, was ihm bekommt.",
-     lernen:"Der Lernstoff muss ihm schmecken. Was ihm nicht schmeckt, lernt es nicht — da hilft kein Druck. Such den Zugang, der ihm mundet, dann geht es von selbst."},
-  3:{name:"fokussiert sehen",
-     text:"Dein Kind ist ein Detail-Nerd. Es schaut genau hin und will selbst auswählen, ob ihm etwas gefällt. Die Optik entscheidet.",
-     lernen:"Es braucht Schönheit und Ordnung: saubere Bilder, klare Zeichnungen, farbig markierte Texte, ein ordentliches Heft. Ein zerfleddertes Arbeitsblatt schaltet dieses Kind ab, bevor es angefangen hat."},
-  4:{name:"umfänglich sehen",
-     text:"Dein Kind sieht alles auf einmal und speichert es ab. Große, offene Augen, offener Blick. Es bekommt mit, was rund um es passiert — auch beim Fernsehen.",
-     lernen:"Bilder, Videos, Grafiken bleiben besser hängen als reiner Text. Es darf sich frei bewegen, um alles zu überblicken. Und wenn es beim Lernen die Augen schließt, stört es nicht — es speichert gerade ab."},
-  5:{name:"fühlen (innerlich)",
-     text:"Dein Kind nimmt über das Gefühl wahr. Es spürt die Energie eines Raums, bevor es ihn begreift.",
+  1:{name:"Geruchssinn",
+     text:"Die Nase deines Kindes weiß, was gut für es ist — bevor der Kopf es weiß. Was nicht gut riecht, geht nicht hinein.",
+     lernen:"Beim Lernen hilft ein Diffusor mit einem ätherischen Öl, damit der Raum gut riecht — das unterstützt dein Kind mehr als jede Ermahnung. Ein muffiges Klassenzimmer ist für es ein echtes Hindernis."},
+  2:{name:"Geschmackssinn",
+     text:"Dem Geschmackssinn deines Kindes sollte bei der Auswahl vertraut werden: Was ihm nicht schmeckt, gehört nicht auf den Teller. Genauso beim Lernstoff.",
+     lernen:"Der Lernstoff muss deinem Kind schmecken. Was ihm nicht schmeckt, will es auch nicht lernen — da hilft kein Druck. Such den Zugang, der ihm mundet, dann geht es von selbst."},
+  3:{name:"Sehsinn (fokussiert)",
+     text:"Der visuelle Sinn führt dein Kind. Es schaut genau hin — was für es nicht gut aussieht, geht nicht hinein. Die Optik entscheidet.",
+     lernen:"Beim Lernen helfen Bilder, klare Zeichnungen und farbig markierte Texte. Ein ordentliches, schön gestaltetes Heft hilft ihm; ein zerfleddertes Arbeitsblatt schaltet es ab, bevor es angefangen hat."},
+  4:{name:"Sehsinn (umfänglich)",
+     text:"Dein Kind nimmt das ganze Bild auf einmal auf und speichert es ab. Wahrnehmung entsteht bei ihm, nachdem es etwas gesehen und den Eindruck abgespeichert hat.",
+     lernen:"Bilder, Videos und Grafiken bleiben besser hängen als reiner Text. Wenn es beim Lernen oder Essen die Augen hin und wieder kurz schließt, stört das nicht — es verarbeitet gerade die Eindrücke."},
+  5:{name:"Tastsinn (innerlich)",
+     text:"Dein Kind nimmt über das Gefühl wahr. Es spürt, welche Energie in einem Raum oder einer Sache steckt — Wahrnehmung entsteht, nachdem es etwas erlebt und gefühlt hat.",
      lernen:"Die Atmosphäre muss stimmen. Dein Kind muss sich im Raum wohlfühlen — kein Schreien, kein Streit. Wenn zu Hause gerade gestritten wurde, ist keine Hausübung möglich, egal wie gut es den Stoff kann."},
-  6:{name:"berühren (äußerlich)",
-     text:"Dein Kind nimmt über die Hände wahr. Der Tastsinn ist bei ihm besonders stark.",
-     lernen:"Das Buch, der Stift, die Füllfeder müssen sich gut anfühlen. Der Lernstoff will berührt werden: echtes Papier, ein echtes Buch, Dinge zum Angreifen. Ein Tablet ist für dieses Kind der schwächste Kanal."}
+  6:{name:"Tastsinn (äußerlich)",
+     text:"Dein Kind nimmt über die Hände wahr. Der Tastsinn ist bei ihm besonders stark ausgeprägt — es begreift im Wortsinn.",
+     lernen:"Das Buch, der Stift, die Füllfeder müssen sich gut in der Hand anfühlen. Der Lernstoff will berührt werden: echtes Papier, ein echtes Buch, Dinge zum Angreifen. Ein Tablet ist für dieses Kind der schwächste Kanal."}
 };
 
 /* ACHTUNG Kerstin: 64 Keys benennt anders als Standard-HD. Bestätigt ist bisher
@@ -1495,7 +1499,7 @@ function render(r){
    ['Profil','Zwei Zahlen, die zeigen, wie dein Kind an Neues herangeht: ausprobieren, beobachten, sich anlehnen.'],
    ['Autorität','Der Ort im Körper, an dem dein Kind Entscheidungen trifft. Er sagt dir, wie du fragen musst, um eine echte Antwort zu bekommen.'],
    ['Farbe und Ton','Feinere Unterteilungen einer Linie. Die Farbe sagt, welche Variable dein Kind hat, der Ton entscheidet über L oder R. Der Ton reagiert empfindlich auf die genaue Geburtszeit.'],
-   ['Supersinn','Der Sinn, über den dein Kind am stärksten wahrnimmt: riechen, schmecken, genau sehen, weit sehen, fühlen oder berühren. Er kommt aus dem Ton und liefert den konkretesten Lerntipp.'],
+   ['Supersinn','Der Sinn, über den dein Kind am stärksten wahrnimmt: Geruchssinn, Geschmackssinn, Sehsinn (fokussiert oder umfänglich) oder Tastsinn (innerlich oder äußerlich). Er kommt aus dem Ton und liefert den konkretesten Lerntipp.'],
    ['Ernährung und Lernen','Im Human Design hängt beides zusammen: Wie ein Kind Nahrung aufnimmt, so nimmt es auch Wissen auf. Deshalb steht hier so viel über Essen — es beschreibt denselben Kanal.']
   ].forEach(x => h += '<dt>' + E(x[0]) + '</dt><dd>' + E(x[1]) + '</dd>');
   h += '</dl></div>';
