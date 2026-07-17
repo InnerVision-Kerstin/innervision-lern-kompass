@@ -123,6 +123,7 @@ body{font-family:'Lato',sans-serif;color:var(--ink);background:var(--paper);line
 .summary ul{list-style:none;display:grid;gap:10px}
 .summary li{display:flex;gap:10px;align-items:flex-start;font-size:1rem;color:var(--ink)}
 .summary li::before{content:"✦";color:var(--sage-d);flex:0 0 auto}
+.summary ul.steckbrief li strong{color:var(--mauve);font-weight:700}
 
 /* Braucht / Schadet */
 .needs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px}
@@ -1204,24 +1205,24 @@ function authFromCenters(defs){
 }
 
 /* ---- Kurzfassung: fünf Sätze ohne Fachbegriffe ---- */
-function kurzfassung(r){
-  const s = [];
-  const t = TYP_LERN[r.type];
-  if (t) s.push(t.energie.split('.').slice(0,2).join('.') + '.');
+/* Steckbrief: nur Stichworte (Label → Wert), keine ganzen Sätze.
+   Das ist die Übersicht — jeder Punkt wird weiter unten ausführlich erklärt.
+   Bewusst KEINE Wiederholung der langen Texte mehr. */
+function steckbrief(r){
+  const rows = [];
+  rows.push(['Energietyp', r.type]);
+  if (r.profile) rows.push(['Profil', r.profile + (PROFIL_LERN[r.profile] ? ' · ' + PROFIL_LERN[r.profile].name : '')]);
   if (r.vars){
-    s.push('Sein bester Lernplatz: ' + UMGEBUNG[r.vars.umgebung.color].ort);
-    const dd = DETERMINATION[r.vars.determination.color];
-    s.push(dd.stimme ? dd.auf + ' ' + dd.stimme.split('.')[0] + '.' : dd.auf);
-    s.push(SUPERSINN[r.vars.determination.tone].lernen);
-  } else {
-    s.push('Wo dein Kind am besten lernt, kann ich dir hier nicht sagen — dafür brauche ich die Geburtsdaten.');
+    const u = UMGEBUNG[r.vars.umgebung.color], uA = r.vars.umgebung.arrow;
+    const d = DETERMINATION[r.vars.determination.color], dA = r.vars.determination.arrow;
+    rows.push(['Lernplatz', u.name + ' · ' + uA + ' (' + u[uA].wort + ')']);
+    rows.push(['Aufnahme', d.name + ' · ' + dA + ' (' + d[dA].wort + ')']);
+    rows.push(['Stärkster Sinn', SUPERSINN[r.vars.determination.tone].name]);
+    rows.push(['Antrieb', MOTIVATION[r.vars.motivation.color].name]);
+    rows.push(['Blickwinkel', PERSPEKTIVE[r.vars.perspektive.color].name]);
   }
-  if (t) s.push(t.timing);
-  const offen = r.centers_open || [];
-  if (offen.indexOf('Wurzel') !== -1) s.push('Achtung: Dein Kind übernimmt den Druck der ganzen Klasse. Wirkt es hektisch, ist das oft nicht sein Stress.');
-  else if (offen.indexOf('Emotional') !== -1) s.push('Achtung: Dein Kind saugt die Stimmung im Raum auf. Nach der Schule braucht es Ruhe, bevor irgendetwas geht.');
-  else if (offen.indexOf('Herz') !== -1) s.push('Achtung: Vergleiche treffen dein Kind härter als andere. Der Satz „streng dich einfach an" richtet Schaden an.');
-  return s.slice(0,5);
+  rows.push(['So entscheidet es', r.authority]);
+  return rows;
 }
 
 /* ---- Braucht es / Schadet ihm ---- */
@@ -1229,12 +1230,13 @@ function brauchtSchadet(r){
   const gut = [], schlecht = [];
   const defs = r.centers_defined || [], offen = r.centers_open || [];
   if (r.vars){
-    const u = UMGEBUNG[r.vars.umgebung.color];
-    gut.push(u.zuhause);
-    gut.push(u[r.vars.umgebung.arrow].text);
-    const det = DETERMINATION[r.vars.determination.color];
-    gut.push(det[r.vars.determination.arrow].text);
-    gut.push(SUPERSINN[r.vars.determination.tone].lernen);
+    /* Nur kurze Stichworte — die ausführlichen Sätze stehen oben in den
+       Variablen-Karten und im Elternsprechtag-Blatt. Hier keine Doppelung. */
+    const u = UMGEBUNG[r.vars.umgebung.color], uA = r.vars.umgebung.arrow;
+    const d = DETERMINATION[r.vars.determination.color], dA = r.vars.determination.arrow;
+    gut.push('Lernplatz vom Typ »' + u.name + '« (' + u[uA].wort + ').');
+    gut.push('Aufnahme über ' + d.name + ' (' + d[dA].wort + ').');
+    gut.push('Stärkster Sinn: ' + SUPERSINN[r.vars.determination.tone].name + '.');
   }
   if (r.type === 'Generator' || r.type === 'Manifestierender Generator'){
     gut.push('Sich austoben, bevor es sich hinsetzt.');
@@ -1383,9 +1385,10 @@ function render(r){
     h += '<div class="warn"><strong>Von Hand eingetragen.</strong> Energie, Timing, Bewegung, Zentren und Profil kann ich dir zeigen. Den <em>Lernplatz</em> und die <em>Aufnahme</em> nicht — die stecken in den vier Variablen, und die kann kein üblicher Chartrechner anzeigen. Dafür brauche ich Geburtsdatum, Uhrzeit und Ort.</div>';
   }
 
-  /* Kurzfassung */
-  h += '<div class="summary"><h3>' + E(nm) + ' auf einen Blick</h3><ul>';
-  kurzfassung(r).forEach(s => h += '<li>' + E(s) + '</li>');
+  /* Steckbrief: kompakte Übersicht, nur Stichworte */
+  h += '<div class="summary"><h3>' + E(nm) + ' auf einen Blick</h3>';
+  h += '<p style="color:var(--soft);font-size:.9rem;margin:-4px 0 14px">Die Kurzform. Jeder Punkt wird weiter unten ausführlich erklärt.</p><ul class="steckbrief">';
+  steckbrief(r).forEach(row => h += '<li><strong>' + E(row[0]) + ':</strong> ' + E(row[1]) + '</li>');
   h += '</ul></div>';
 
   /* Variablen */
@@ -1448,30 +1451,8 @@ function render(r){
     h += '<p>' + E(p.text) + '</p><div class="focus"><strong>In der Schule:</strong> ' + E(p.schule) + '</div></div>';
   }
 
-  /* Braucht / Schadet */
-  const bs = brauchtSchadet(r);
-  h += '<div class="section-title">Für den Kühlschrank<span class="sm">Was ' + E(nm) + ' braucht und was ihm schadet</span></div>';
-  h += '<div class="needs"><div class="col good"><h4>Das braucht es</h4><ul>';
-  bs.gut.forEach(x => h += '<li>' + E(x) + '</li>');
-  h += '</ul></div><div class="col bad"><h4>Das schadet ihm</h4><ul>';
-  bs.schlecht.forEach(x => h += '<li>' + E(x) + '</li>');
-  h += '</ul></div></div>';
-
-  /* Konflikt-Übersetzer */
-  const k = konflikte(r);
-  if (k.length){
-    h += '<div class="section-title">Konflikt-Übersetzer<span class="sm">Was ihr sagt — und was dahintersteckt</span></div>';
-    h += '<div class="trans">';
-    k.forEach(x => {
-      h += '<details><summary>' + E(x.vorwurf) + '</summary><div class="body">';
-      h += '<span class="lbl">Was dahintersteckt</span><p>' + E(x.dahinter) + '</p>';
-      h += '<span class="lbl">Was hilft</span><p>' + E(x.hilft) + '</p></div></details>';
-    });
-    h += '</div>';
-  }
-
-  /* Zentren */
-  h += '<div class="section-title">Die neun Zentren in der Schule<span class="sm">Was in deinem Kind angelegt ist und was es vom Klassenzimmer aufsaugt</span></div>';
+  /* Zentren — was im Kind angelegt ist und was es aufsaugt */
+  h += '<div class="section-title">Die neun Zentren in der Schule<span class="sm">Was in deinem Kind fest angelegt ist und was es vom Klassenzimmer aufsaugt</span></div>';
   ZKEYS.forEach(key => {
     const z = ZENTREN_LERN[key];
     if (!z) return;
@@ -1482,6 +1463,28 @@ function render(r){
     h += '<p>' + E(data.text) + '</p>';
     h += '<div class="focus"><strong>In der Schule:</strong> ' + E(data.schule) + '</div></div>';
   });
+
+  /* Konflikt-Übersetzer — wendet die Zentren auf echte Alltagssätze an */
+  const k = konflikte(r);
+  if (k.length){
+    h += '<div class="section-title">Konflikt-Übersetzer<span class="sm">Sätze, die im Alltag fallen — und was wirklich dahintersteckt</span></div>';
+    h += '<div class="trans">';
+    k.forEach(x => {
+      h += '<details><summary>' + E(x.vorwurf) + '</summary><div class="body">';
+      h += '<span class="lbl">Was dahintersteckt</span><p>' + E(x.dahinter) + '</p>';
+      h += '<span class="lbl">Was hilft</span><p>' + E(x.hilft) + '</p></div></details>';
+    });
+    h += '</div>';
+  }
+
+  /* Für den Kühlschrank — die kompakte Schluss-Zusammenfassung zum Mitnehmen */
+  const bs = brauchtSchadet(r);
+  h += '<div class="section-title">Für den Kühlschrank<span class="sm">Das Wichtigste auf einen Blick. Die ausführliche Fassung steht oben und im Elternsprechtag-Blatt.</span></div>';
+  h += '<div class="needs"><div class="col good"><h4>Das braucht es</h4><ul>';
+  bs.gut.forEach(x => h += '<li>' + E(x) + '</li>');
+  h += '</ul></div><div class="col bad"><h4>Das schadet ihm</h4><ul>';
+  bs.schlecht.forEach(x => h += '<li>' + E(x) + '</li>');
+  h += '</ul></div></div>';
 
   /* Glossar */
   h += '<div class="gloss"><h3>Kurz erklärt</h3><dl>';
