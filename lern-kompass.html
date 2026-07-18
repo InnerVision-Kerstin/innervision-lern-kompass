@@ -1425,7 +1425,11 @@ function render(r){
     h += '<div class="rcard"><div class="tag">Der Supersinn · der stärkste Kanal</div><h3>' + E(ss.name) + ' <span class="jargon-name">· Ton ' + r.vars.determination.tone + '</span></h3>';
     h += '<p>' + E(ss.text) + '</p>';
     h += '<div class="focus"><strong>Beim Lernen:</strong> ' + E(ss.lernen) + '</div>';
-    h += '<div class="focus"><strong>Ehrlich gesagt:</strong> Der Supersinn hängt am Ton und damit an der Geburtszeit auf etwa eine halbe Stunde genau. Wenn die Uhrzeit im Mutter-Kind-Pass gerundet ist, kann er kippen. Prüf ihn an eurem Alltag: Stimmt es, was hier steht?</div></div>';
+    if (r.unsicher)
+      h += '<div class="focus"><strong>Achtung bei diesem Punkt:</strong> Du hast ohne genaue Uhrzeit gerechnet. Der Supersinn ist das einzige Ergebnis, das dadurch danebenliegen kann — prüf ihn an eurem Alltag. Alles andere bleibt richtig.</div>';
+    else
+      h += '<div class="focus"><strong>Gut zu wissen:</strong> Der Supersinn reagiert als Einziges empfindlich auf die genaue Geburtsminute. Stimmt die Uhrzeit, stimmt er.</div>';
+    h += '</div>';
 
     const pe = PERSPEKTIVE[r.vars.perspektive.color];
     h += '<div class="rcard"><div class="tag">Blickwinkel</div><h3>' + E(pe.name) + ' <span class="jargon-name">· Perspektive, Farbe ' + r.vars.perspektive.color + '</span></h3>';
